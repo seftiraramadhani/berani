@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Narasi | BERANI</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kartu.css">
+</head>
+<body data-page="narasi">
+  <header class="bar">
+    <a class="btn-kecil" href="index.html">Beranda</a>
+    <h1 id="judul-halaman">Narasi</h1>
+    <a class="btn-kecil" id="btn-kembali" href="pilih.html">Kembali</a>
+  </header>
+
+  <main class="narasi" id="isi">
+    <p>Memuat...</p>
+  </main>
+
+  <template id="tpl">
+    <img id="foto" class="foto" alt="">
+    <div class="detail">
+      <h2 id="nama"></h2>
+      <p id="latin" class="latin"></p>
+      <p><span id="lokasi" class="pil"></span> <span id="status" class="pil"></span></p>
+      <h3>Informasi Singkat</h3>
+      <p id="habitat"></p>
+      <h3>Fakta Menarik</h3>
+      <p id="ciri"></p>
+      <p id="fakta"></p>
+    </div>
+
+    <div class="pemandu">
+      <!-- Gambar avatar dari Siti: img/avatar/diam.png dan img/avatar/bicara.png -->
+      <img id="avatar" class="avatar" src="img/avatar/diam.png" alt="Avatar penjelajah"
+           onerror="this.style.display='none'">
+      <div class="balon">
+        <p id="narasi-teks"></p>
+        <div class="kontrol-audio">
+          <button id="btn-putar" type="button">Putar suara</button>
+          <button id="btn-ulang" type="button">Ulangi</button>
+          <span id="info-audio" class="kecil"></span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navigasi">
+      <a id="btn-prev" class="btn-nav" href="#">Sebelumnya</a>
+      <span id="hitung"></span>
+      <a id="btn-next" class="btn-nav" href="#">Selanjutnya</a>
+    </nav>
+  </template>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
