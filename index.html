@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BERANI | Belajar Flora dan Fauna Indonesia</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="hal beranda">
+  <img class="avatar-besar" src="img/avatar/diam.png" alt="Avatar penjelajah BERANI" onerror="this.style.display='none'">
+  <h1>BERANI</h1>
+  <p class="sub">Belajar Flora dan Fauna Indonesia</p>
+  <p class="balon-besar" id="slogan" aria-live="polite">Sayangi hewan dan tumbuhan, cegah karhutla.</p>
+  <a class="tombol" href="pilih.html">Mulai Menjelajah</a>
+  <script>
+    const slogan = [
+      "Sayangi hewan dan tumbuhan, cegah karhutla.",
+      "Hutan adalah rumah mereka. Jangan biarkan api merenggut kehidupan.",
+      "Satu api kecil, ribuan kehidupan hilang.",
+      "Jaga hutan, jaga masa depan kita."
+    ];
+    let i = 0;
+    setInterval(() => { i = (i + 1) % slogan.length; document.getElementById("slogan").textContent = slogan[i]; }, 4000);
+  </script>
+</body>
+</html>

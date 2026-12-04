@@ -1,0 +1,30 @@
+/* style.css - gaya halaman Beranda, Pilih, Penutup (Tim A / Siti). Semua selector dibatasi per halaman
+   supaya tidak mengubah fauna.html, flora.html, narasi.html. */
+.hal { --hijau: #1f6b3a; --krem: #fbf1d8; --coklat: #4a2c0f; --merah: #c81e1e;
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; padding: 20px; text-align: center; font-family: system-ui, sans-serif; color: var(--coklat);
+  background: linear-gradient(180deg, #bfe8c4 0%, #6fbf73 55%, #2f8f4e 100%); }
+.hal h1 { margin: 0; font-size: clamp(2.8rem, 12vw, 5rem); letter-spacing: .08em; color: var(--merah);
+  text-shadow: 3px 3px 0 var(--krem); }
+.sub { margin: 0; font-weight: 700; font-size: 1.1rem; color: var(--krem); text-shadow: 1px 1px 2px #0006; }
+.avatar-besar { width: min(220px, 50vw); height: auto; animation: melayang 3s ease-in-out infinite; }
+.balon-besar { max-width: 560px; background: var(--krem); border: 4px solid var(--hijau); border-radius: 20px;
+  padding: 14px 18px; font-size: 1.1rem; line-height: 1.5; min-height: 3.2em; }
+.tombol { display: inline-block; background: var(--merah); color: #fff; text-decoration: none; font-weight: 800;
+  font-size: 1.15rem; padding: 14px 32px; border-radius: 999px; border: 0; box-shadow: 0 4px 0 #7f1212; cursor: pointer; }
+.tombol:hover { transform: translateY(-2px); }
+.tombol.kecil-btn { background: #fff; color: var(--hijau); box-shadow: none; font-size: .95rem; padding: 8px 16px; }
+.tombol:focus-visible { outline: 4px solid #f59e0b; outline-offset: 3px; }
+.pilihan { display: grid; gap: 16px; grid-template-columns: 1fr; width: min(640px, 100%); }
+@media (min-width: 560px) { .pilihan { grid-template-columns: 1fr 1fr; } }
+.opsi { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 12px; text-decoration: none;
+  color: #fff; border-radius: 22px; border: 5px solid var(--krem); font-weight: 800; font-size: 1.6rem;
+  transition: transform .15s; }
+.opsi span { font-size: 3.4rem; line-height: 1; }
+.opsi small { font-size: .95rem; font-weight: 600; }
+.opsi:hover { transform: translateY(-4px); }
+.opsi:focus-visible { outline: 4px solid #f59e0b; outline-offset: 3px; }
+.opsi.flora { background: #2f8f4e; }
+.opsi.fauna { background: #2b6cb0; }
+@keyframes melayang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .avatar-besar { animation: none; } .opsi, .tombol { transition: none; } }
