@@ -1,0 +1,27 @@
+/* kartu.css - gaya halaman grid & narasi (Anggota B). Siti boleh menimpa lewat style.css */
+:root { --warna-tema: #2f8f4e; --krem: #fbf1d8; --teks: #4a2c0f; }
+body[data-kategori="fauna"] { --warna-tema: #2b6cb0; }
+body[data-kategori="flora"] { --warna-tema: #2f8f4e; }
+
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--krem); color: var(--teks); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+       padding: 10px 14px; background: var(--warna-tema); color: #fff; }
+.bar h1 { margin: 0; font-size: 1.15rem; text-align: center; flex: 1; }
+.btn-kecil { background: #fff; color: var(--warna-tema); text-decoration: none; font-weight: 700;
+             padding: 8px 14px; border-radius: 999px; font-size: .9rem; }
+.btn-kecil:focus-visible, .kartu:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 14px; }
+.petunjuk { text-align: center; margin: 4px 0 14px; }
+
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 600px)  { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px)  { .grid { grid-template-columns: repeat(5, 1fr); } }
+
+.kartu { display: block; text-decoration: none; color: inherit; background: #fff;
+         border: 3px solid var(--warna-tema); border-radius: 14px; overflow: hidden;
+         transition: transform .15s; }
+.kartu:hover { transform: translateY(-3px); }
+.kartu img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.kartu-nama { display: block; padding: 8px 6px; text-align: center; font-weight: 700; font-size: .95rem; }
+@media (prefers-reduced-motion: reduce) { .kartu { transition: none; } }
