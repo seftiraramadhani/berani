@@ -21,15 +21,58 @@
 .tombol:hover { transform: translateY(-2px); }
 .tombol.kecil-btn { background: #fff8e6; color: var(--hijau); border-color: #c79a55; box-shadow: 0 3px 0 #a67c3d; font-size: .95rem; padding: 8px 20px; }
 .tombol:focus-visible, .opsi:focus-visible { outline: 4px solid #f59e0b; outline-offset: 3px; }
-.pilihan { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin-top: 10px; }
-.opsi { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 16px 8px; text-decoration: none; color: #fff;
-  border-radius: 20px; border: 4px solid #fff3d6; font-weight: 800; font-size: 1.6rem; box-shadow: 0 5px 0 #0004; transition: transform .15s; }
-.opsi span { font-size: 3.2rem; line-height: 1.1; }
-.opsi small { font-size: .85rem; font-weight: 600; line-height: 1.2; }
-.opsi:hover { transform: translateY(-4px); }
-.opsi.flora { background: linear-gradient(#3fae5c, #1f7a3a); }
-.opsi.fauna { background: linear-gradient(#3f86d0, #1f4f9a); }
 @keyframes melayang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @media (max-width: 760px) { .hal { flex-direction: column; justify-content: flex-start; padding-top: 12px; }
   .hal .avatar-besar { height: 28vh; } .hal.penutup { flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { .avatar-besar { animation: none; } .opsi, .tombol { transition: none; } }
+
+/* ---------- kursor lucu: daun (biasa) dan jejak kaki (di atas tombol) ---------- */
+.hal, .hal * { cursor: url("../img/kursor-daun.png") 3 3, auto; }
+.hal a, .hal a *, .hal button { cursor: url("../img/kursor-kaki.png") 16 16, pointer; }
+
+/* ---------- kartu pilihan Flora / Fauna ---------- */
+.pilihan { display: grid; gap: 18px; grid-template-columns: 1fr 1fr; margin-top: 12px; perspective: 900px; }
+.opsi { --ry: 0deg; --rx: 0deg; position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 18px 10px 16px; text-decoration: none; color: #fff; border-radius: 26px; border: 4px solid #fff3d6; font-weight: 800;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .25s ease-out, box-shadow .25s; box-shadow: 0 6px 0 #0003, 0 14px 24px #0003;
+  animation: muncul .7s cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.opsi + .opsi { animation-delay: .15s; }
+.opsi.flora { --tema: #3fae5c; background: radial-gradient(circle at 30% 15%, #8be09f 0, #3fae5c 35%, #1b6c35 100%); }
+.opsi.fauna { --tema: #3f86d0; background: radial-gradient(circle at 70% 15%, #8cc4f5 0, #3f86d0 35%, #1b4590 100%); }
+.opsi::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(115deg, transparent 35%, #fff6 50%, transparent 65%); transform: translateX(-120%); }
+.opsi:hover, .opsi:focus-visible { transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px) scale(1.04); box-shadow: 0 10px 0 #0003, 0 0 0 4px #fff8, 0 0 34px var(--tema), 0 18px 30px #0004; }
+.opsi:hover::after, .opsi:focus-visible::after { transform: translateX(120%); transition: transform .8s ease; }
+.opsi:active { transform: translateY(2px) scale(.96); transition-duration: .08s; }
+.opsi.dipilih { animation: terpilih .3s ease-in forwards; }
+.medali { position: relative; width: clamp(88px, 22vw, 136px); aspect-ratio: 1; border-radius: 50%; border: 5px solid #fff3d6; overflow: visible;
+  box-shadow: 0 6px 14px #0005; animation: apung 3.4s ease-in-out infinite; }
+.medali::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; border: 3px dashed #fff9; animation: putar 14s linear infinite; }
+.medali img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; opacity: 0; transform: scale(1); transition: opacity .9s, transform 6s linear; }
+.medali img.aktif { opacity: 1; transform: scale(1.14); }
+.opsi:hover .medali { animation-duration: 1.6s; }
+.judul { font-family: "Lilita One", "Baloo 2", sans-serif; font-weight: 400; font-size: clamp(1.7rem, 6vw, 2.2rem); line-height: 1; margin-top: 8px; text-shadow: 0 3px 0 #0004; }
+.opsi small { font-size: .85rem; font-weight: 600; line-height: 1.25; opacity: .95; padding: 0 6px; }
+.panah { display: grid; place-items: center; width: 38px; height: 38px; margin-top: 4px; border-radius: 50%; background: #fff3d6; color: var(--tema); font-size: 1.3rem; transition: transform .25s; }
+.opsi:hover .panah, .opsi:focus-visible .panah { transform: translateX(6px) scale(1.12); }
+.partikel { position: absolute; z-index: -1; top: -10%; font-size: 1.1rem; opacity: .75; animation: jatuh 6s linear infinite; pointer-events: none; }
+.partikel:nth-of-type(1) { left: 8%; animation-delay: 0s; } .partikel:nth-of-type(2) { left: 30%; animation-delay: -2s; font-size: .9rem; }
+.partikel:nth-of-type(3) { left: 62%; animation-delay: -4s; } .partikel:nth-of-type(4) { left: 86%; animation-delay: -1s; font-size: .9rem; }
+
+/* ---------- tombol suara, petunjuk, dan tombol utama yang hidup ---------- */
+.tombol-suara { position: fixed; right: 14px; bottom: 14px; z-index: 20; width: 50px; height: 50px; border-radius: 50%; border: 3px solid #fff3d6; font-size: 1.4rem;
+  background: linear-gradient(#3fae5c, #1f7a3a); box-shadow: 0 4px 0 #14502a, 0 8px 14px #0004; transition: transform .15s; }
+.tombol-suara:hover { transform: scale(1.12) rotate(-6deg); } .tombol-suara:focus-visible { outline: 4px solid #f59e0b; outline-offset: 3px; }
+.petunjuk-suara { position: fixed; left: 50%; bottom: 18px; z-index: 20; transform: translate(-50%, 30px); opacity: 0; pointer-events: none; background: var(--krem); color: var(--coklat);
+  border: 3px solid #c79a55; border-radius: 999px; padding: 8px 18px; font-weight: 800; font-size: .95rem; transition: .4s; max-width: 70vw; text-align: center; }
+.petunjuk-suara.tampil { opacity: 1; transform: translate(-50%, 0); }
+.tombol.denyut { animation: denyut 2s ease-in-out infinite; }
+.tombol:hover { transform: translateY(-3px) scale(1.05); transition: transform .15s; } .tombol:active { transform: translateY(2px) scale(.97); }
+
+@keyframes muncul { from { opacity: 0; transform: translateY(60px) scale(.7) rotate(-6deg); } }
+@keyframes terpilih { to { opacity: 0; transform: scale(1.15); } }
+@keyframes apung { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes putar { to { transform: rotate(360deg); } }
+@keyframes jatuh { from { transform: translateY(0) rotate(0); } to { transform: translateY(260px) rotate(300deg); } }
+@keyframes denyut { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+@media (max-width: 420px) { .opsi { padding: 14px 6px 12px; border-radius: 20px; } .opsi small { font-size: .75rem; } }
+@media (prefers-reduced-motion: reduce) { .opsi, .medali, .medali::before, .partikel, .tombol.denyut { animation: none !important; } .opsi { transform: none !important; } .medali img { transition: opacity .3s; transform: none !important; } }

@@ -11,9 +11,10 @@
   <img class="avatar-besar" id="avatar" src="img/avatar/bicara.png" alt="Avatar penjelajah berterima kasih" onerror="this.style.display='none'">
   <main class="isi">
     <div class="kertas"><p class="balon-besar">Terima kasih sudah menjelajahi kekayaan Flora dan Fauna Indonesia!<br><em>"Mari jaga alam kita bersama."</em></p></div>
-    <a class="tombol" href="index.html">Kembali ke Beranda</a>
-    <a class="tombol kecil-btn" href="pilih.html">Jelajahi Lagi</a>
+    <a class="tombol" href="index.html" data-sfx>Kembali ke Beranda</a>
+    <a class="tombol kecil-btn" href="pilih.html" data-sfx>Jelajahi Lagi</a>
   </main>
+  <script src="js/suasana.js"></script>
   <script>
     ["diam","bicara","menunjuk","senyum"].forEach(n => { new Image().src = "img/avatar/" + n + ".png"; });
     setTimeout(() => { document.getElementById("avatar").src = "img/avatar/senyum.png"; }, 3000);

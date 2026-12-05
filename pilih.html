@@ -14,12 +14,25 @@
       <h2>Pilih Kategori</h2>
       <p class="balon-besar">Apa yang ingin kamu jelajahi hari ini?</p>
       <nav class="pilihan" aria-label="Pilih kategori">
-        <a class="opsi flora" href="flora.html"><span aria-hidden="true">🌺</span>Flora<small>Jelajahi kekayaan tumbuhan Indonesia</small></a>
-        <a class="opsi fauna" href="fauna.html"><span aria-hidden="true">🦜</span>Fauna<small>Jelajahi kekayaan hewan Indonesia</small></a>
+        <a class="opsi flora" href="flora.html" data-sfx>
+          <i class="partikel" aria-hidden="true">🍃</i><i class="partikel" aria-hidden="true">🌸</i><i class="partikel" aria-hidden="true">🍃</i><i class="partikel" aria-hidden="true">🌸</i>
+          <span class="medali"><img src="img/kartu/anggrek-bulan.webp" alt="" class="aktif"><img src="img/kartu/raflesia.webp" alt=""><img src="img/kartu/teratai.webp" alt=""></span>
+          <span class="judul">Flora</span>
+          <small>Jelajahi kekayaan tumbuhan Indonesia</small>
+          <span class="panah" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="opsi fauna" href="fauna.html" data-sfx>
+          <i class="partikel" aria-hidden="true">🐾</i><i class="partikel" aria-hidden="true">✨</i><i class="partikel" aria-hidden="true">🐾</i><i class="partikel" aria-hidden="true">✨</i>
+          <span class="medali"><img src="img/kartu/harimau-sumatera.webp" alt="" class="aktif"><img src="img/kartu/elang-jawa.webp" alt=""><img src="img/kartu/komodo.webp" alt=""></span>
+          <span class="judul">Fauna</span>
+          <small>Jelajahi kekayaan hewan Indonesia</small>
+          <span class="panah" aria-hidden="true">&rarr;</span>
+        </a>
       </nav>
     </div>
-    <a class="tombol kecil-btn" href="index.html">Kembali ke Beranda</a>
+    <a class="tombol kecil-btn" href="index.html" data-sfx>Kembali ke Beranda</a>
   </main>
+  <script src="js/suasana.js"></script>
   <script>
     ["diam","bicara","menunjuk","senyum"].forEach(n => { new Image().src = "img/avatar/" + n + ".png"; });
     const avatar = document.getElementById("avatar");
@@ -29,6 +42,19 @@
       k.addEventListener("mouseenter", tunjuk); k.addEventListener("focus", tunjuk);
       k.addEventListener("touchstart", tunjuk, { passive: true });
       k.addEventListener("mouseleave", diam); k.addEventListener("blur", diam);
+    });
+    // foto di medali berganti pelan; kartu miring mengikuti kursor
+    const kurang = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll(".opsi").forEach((k, idx) => {
+      const fotos = [...k.querySelectorAll(".medali img")]; let n = 0;
+      if (!kurang) setInterval(() => { fotos[n].classList.remove("aktif"); n = (n + 1) % fotos.length; fotos[n].classList.add("aktif"); }, 2800 + idx * 600);
+      k.addEventListener("pointermove", e => {
+        if (kurang || e.pointerType !== "mouse") return;
+        const r = k.getBoundingClientRect();
+        k.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 14 + "deg");
+        k.style.setProperty("--rx", -((e.clientY - r.top) / r.height - .5) * 14 + "deg");
+      });
+      k.addEventListener("pointerleave", () => { k.style.setProperty("--rx", "0deg"); k.style.setProperty("--ry", "0deg"); });
     });
   </script>
 </body>
