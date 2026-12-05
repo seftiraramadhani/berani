@@ -44,13 +44,18 @@
       });
     } catch (e) {}
   }
-  document.querySelectorAll("[data-sfx], .tombol-suara").forEach(el => el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") bunyi(0); }));
+  const SASARAN = "[data-sfx], .kartu, .bar a, .tombol-suara";
+  document.addEventListener("pointerover", e => {
+    const el = e.target.closest(SASARAN);
+    if (el && e.pointerType === "mouse" && !el.contains(e.relatedTarget)) bunyi(0);
+  });
   // klik pada tautan: bunyi dulu, baru pindah halaman
-  document.querySelectorAll("a[data-sfx]").forEach(a => a.addEventListener("click", e => {
-    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-sfx], a.kartu, .bar a");
+    if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || !a.href) return;
     e.preventDefault(); bunyi(1); a.classList.add("dipilih");
     setTimeout(() => { location.href = a.href; }, 280);
-  }));
+  });
 
   // ---------- mulai otomatis; kalau diblokir browser, mulai saat sentuhan pertama ----------
   if (!mati) {
