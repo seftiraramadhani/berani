@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="hal pilih">
-  <img class="avatar-besar" src="img/avatar/menunjuk.png" alt="Avatar menunjuk pilihan" onerror="this.style.display='none'">
+  <img class="avatar-besar" id="avatar" src="img/avatar/diam.png" alt="Avatar penjelajah menunjuk pilihan" onerror="this.style.display='none'">
   <main class="isi">
     <div class="kertas">
       <h2>Pilih Kategori</h2>
@@ -20,5 +20,16 @@
     </div>
     <a class="tombol kecil-btn" href="index.html">Kembali ke Beranda</a>
   </main>
+  <script>
+    ["diam","bicara","menunjuk","senyum"].forEach(n => { new Image().src = "img/avatar/" + n + ".png"; });
+    const avatar = document.getElementById("avatar");
+    document.querySelectorAll(".opsi").forEach(k => {
+      const tunjuk = () => { avatar.src = "img/avatar/menunjuk.png"; };
+      const diam = () => { avatar.src = "img/avatar/diam.png"; };
+      k.addEventListener("mouseenter", tunjuk); k.addEventListener("focus", tunjuk);
+      k.addEventListener("touchstart", tunjuk, { passive: true });
+      k.addEventListener("mouseleave", diam); k.addEventListener("blur", diam);
+    });
+  </script>
 </body>
 </html>

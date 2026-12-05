@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="hal beranda">
-  <img class="avatar-besar" src="img/avatar/diam.png" alt="Avatar penjelajah BERANI" onerror="this.style.display='none'">
+  <img class="avatar-besar" id="avatar" src="img/avatar/diam.png" alt="Avatar penjelajah BERANI" onerror="this.style.display='none'">
   <main class="isi">
     <h1>BERANI</h1>
     <div class="papan">Belajar Flora dan Fauna Indonesia</div>
@@ -17,8 +17,15 @@
   </main>
   <script>
     const slogan = ["Hutan adalah rumah mereka. Jangan biarkan api merenggut kehidupan.","Sayangi hewan dan tumbuhan, cegah karhutla.","Satu api kecil, ribuan kehidupan hilang.","Jaga hutan, jaga masa depan kita."];
+    ["diam","bicara","menunjuk","senyum"].forEach(n => { new Image().src = "img/avatar/" + n + ".png"; });
+    const avatar = document.getElementById("avatar");
     let i = 0;
-    setInterval(() => { i = (i + 1) % slogan.length; document.getElementById("slogan").textContent = slogan[i]; }, 4500);
+    setInterval(() => {
+      i = (i + 1) % slogan.length;
+      document.getElementById("slogan").textContent = slogan[i];
+      avatar.src = "img/avatar/bicara.png";                                   // bicara sebentar
+      setTimeout(() => { avatar.src = "img/avatar/diam.png"; }, 1800);
+    }, 4500);
   </script>
 </body>
 </html>
