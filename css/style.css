@@ -124,3 +124,81 @@ body[data-page="narasi"] .avatar { width: 130px; filter: drop-shadow(0 5px 6px #
 body[data-page="narasi"] .btn-nav, body[data-page="narasi"] .kontrol-audio button { border: 3px solid #fff3d6; box-shadow: 0 4px 0 #0003; transition: transform .15s; }
 body[data-page="narasi"] .btn-nav:hover, body[data-page="narasi"] .kontrol-audio button:hover { transform: translateY(-2px) scale(1.05); }
 @media (prefers-reduced-motion: reduce) { body[data-page="grid"] .kartu, .avatar-pojok { animation: none !important; transform: none !important; } }
+
+/* ================= beranda hidup (index.html) ================= */
+.hal.beranda { background: #6fbf73; overflow-x: hidden; --px: 0; --py: 0; }
+.beranda .latar { position: fixed; inset: -4%; z-index: 0; background: url("../img/bg-hutan.webp") center / cover no-repeat; translate: calc(var(--px) * -16px) calc(var(--py) * -10px); }
+.beranda .cahaya { position: fixed; z-index: 0; top: -45vmax; left: -45vmax; width: 100vmax; height: 100vmax; pointer-events: none; opacity: .55; mix-blend-mode: soft-light;
+  background: repeating-conic-gradient(#fff0 0 9deg, #ffffffd0 9deg 14deg); -webkit-mask-image: radial-gradient(circle, #000 0, transparent 68%); mask-image: radial-gradient(circle, #000 0, transparent 68%);
+  animation: putar 90s linear infinite; }
+.beranda .langit { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.beranda .burung { position: absolute; left: -60px; width: 38px; opacity: .65; animation: terbang 26s linear infinite, kepak .5s ease-in-out infinite alternate; transform-origin: center; }
+.beranda .b1 { top: 12%; } .beranda .b2 { top: 20%; width: 28px; animation-delay: -9s, 0s; } .beranda .b3 { top: 8%; width: 22px; animation-delay: -17s, 0s; }
+.beranda #partikel { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.beranda .daun { position: absolute; top: 0; animation: jatuhDaun linear infinite, goyangDaun ease-in-out infinite alternate; opacity: .85; }
+.beranda .kunang { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff7a8; box-shadow: 0 0 10px 4px #ffe96699; animation: kunangGerak ease-in-out infinite alternate, kedip ease-in-out infinite alternate; }
+.beranda .tokoh { position: relative; z-index: 2; flex-shrink: 0; translate: calc(var(--px) * 10px) calc(var(--py) * 6px); }
+.beranda .isi { position: relative; z-index: 2; flex: 1 1 380px; min-width: 0; }
+.beranda .isi h1 { display: flex; justify-content: center; gap: .02em; }
+.huruf { display: inline-block; transition: translate .2s, rotate .2s, scale .2s; animation: hurufMuncul .8s cubic-bezier(.34, 1.56, .64, 1) backwards, gelombang 3.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 110ms + .2s), calc(var(--i) * 140ms + 1.8s); }
+.huruf:hover { translate: 0 -18px; rotate: -8deg; scale: 1.15; }
+.beranda .papan { position: relative; transform: none; transform-origin: top center; animation: jatuhPapan 1s cubic-bezier(.34, 1.56, .64, 1) backwards .9s, ayun 4.5s ease-in-out infinite 2s; }
+.beranda .papan::before, .beranda .papan::after { content: ""; position: absolute; top: -26px; width: 3px; height: 28px; background: #6b4318; }
+.beranda .papan::before { left: 18%; } .beranda .papan::after { right: 18%; }
+.beranda .gulungan { animation: gulung 1s ease-out backwards 1.3s; }
+.beranda .gulungan p { min-height: 3.4em; }
+.mengetik::after { content: "|"; margin-left: 2px; animation: kedip .7s steps(1) infinite; }
+.beranda .mulai { position: relative; overflow: hidden; animation: munculKecil .7s cubic-bezier(.34, 1.56, .64, 1) backwards 2s, denyut 2s ease-in-out infinite 2.7s; }
+.beranda .mulai::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, #fff7 50%, transparent 65%); transform: translateX(-130%); animation: kilau 3.5s ease-in-out infinite 3s; }
+.panah-gerak { display: inline-block; animation: panahGerak .9s ease-in-out infinite alternate; }
+.beranda .klik-aku { white-space: nowrap; position: absolute; left: 50%; top: 4%; translate: -50% 0; padding: 2px 14px; border-radius: 999px; background: #e0661e; color: #fff; font-weight: 800; border: 3px solid #fff3d6; animation: loncatKecil 1s ease-in-out infinite; pointer-events: none; }
+.beranda .tokoh.dikenal .klik-aku { display: none; }
+.beranda .tokoh .avatar-besar { cursor: inherit; }
+.beranda .tokoh.loncat .avatar-besar { animation: loncat .65s ease-out; }
+.balon-avatar { position: absolute; z-index: 6; left: 82%; top: -9%; width: min(300px, 62vw); padding: 10px 14px; border: 4px solid #c79a55; border-radius: 18px; background: #fff8e6; color: var(--coklat);
+  font-weight: 700; line-height: 1.35; box-shadow: 0 5px 0 #a67c3d, 0 10px 18px #0004; opacity: 0; scale: .6; transform-origin: left bottom; transition: opacity .25s, scale .35s cubic-bezier(.34, 1.56, .64, 1); pointer-events: none; }
+.balon-avatar.tampil { opacity: 1; scale: 1; }
+.balon-avatar::before { content: ""; position: absolute; left: -14px; bottom: 18px; border: 8px solid transparent; border-right: 10px solid #c79a55; border-left: 0; }
+.beranda #gelembung-wadah { position: fixed; inset: 0; z-index: 3; pointer-events: none; translate: calc(var(--px) * 18px) calc(var(--py) * 12px); }
+.gel { position: absolute; pointer-events: auto; width: clamp(58px, 7.5vw, 92px); aspect-ratio: 1; padding: 0; border: 4px solid #fff; border-radius: 50%; background: #fff; box-shadow: 0 6px 14px #0004, inset 0 0 0 3px #fff8;
+  animation: apungGel 4.5s ease-in-out infinite, munculGel .7s cubic-bezier(.34, 1.56, .64, 1) backwards; animation-delay: var(--d, 0s), calc(var(--d, 0s) + 2.2s); transition: scale .2s; }
+.gel img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.gel::after { content: ""; position: absolute; top: 9%; left: 16%; width: 32%; height: 18%; border-radius: 50%; background: linear-gradient(#fffd, #fff0); rotate: -30deg; pointer-events: none; }
+.gel:hover, .gel:focus-visible { scale: 1.2; outline: none; box-shadow: 0 8px 18px #0005, 0 0 0 4px #fff9, 0 0 22px #fff; }
+.gel .nama { position: absolute; top: 106%; left: 50%; translate: -50% 0; white-space: nowrap; padding: 1px 12px; border: 3px solid #c79a55; border-radius: 999px; background: #fff8e6; color: var(--coklat);
+  font-weight: 800; font-size: .8rem; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.gel:hover .nama, .gel:focus-visible .nama { opacity: 1; }
+.gel.pecah { animation: pecah .35s ease-out forwards; pointer-events: none; }
+.gel:nth-child(1) { left: 7%; top: 8%; --d: 0s; } .gel:nth-child(2) { right: 7%; top: 8%; --d: .5s; } .gel:nth-child(3) { right: 3%; top: 40%; --d: 1s; }
+.gel:nth-child(4) { right: 7%; top: 70%; --d: 1.5s; } .gel:nth-child(5) { left: 28%; top: 4%; --d: 2s; }
+.serpih { position: fixed; z-index: 60; font-size: 1.4rem; pointer-events: none; }
+.tirai { position: fixed; inset: 0; z-index: 50; pointer-events: none; background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #5fd47f, #1f6b3a); clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path .55s ease-in; }
+.tirai.tutup { clip-path: circle(150vmax at var(--x, 50%) var(--y, 50%)); }
+@media (max-width: 980px) {
+  .hal.beranda { flex-direction: column; justify-content: flex-start; gap: 6px; padding-top: 10px; }
+  .beranda .tokoh .avatar-besar { height: 25vh; }
+  .balon-avatar { left: 50%; top: 100%; translate: -50% 8px; transform-origin: center top; } .balon-avatar::before { display: none; }
+  .gel { width: 54px; } .gel:nth-child(1) { left: 3%; top: 4%; } .gel:nth-child(2) { right: 3%; top: 4%; } .gel:nth-child(3) { right: 3%; top: auto; bottom: 90px; }
+  .gel:nth-child(4) { left: 3%; right: auto; top: auto; bottom: 90px; } .gel:nth-child(5) { display: none; }
+}
+@keyframes hurufMuncul { from { opacity: 0; transform: translateY(-70px) scale(.3) rotate(-25deg); } }
+@keyframes gelombang { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes jatuhPapan { from { translate: 0 -140px; opacity: 0; } }
+@keyframes ayun { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+@keyframes gulung { from { clip-path: inset(0 50% 0 50% round 22px); opacity: .2; } to { clip-path: inset(-10px round 22px); opacity: 1; } }
+@keyframes munculKecil { from { opacity: 0; translate: 0 40px; } }
+@keyframes kilau { 0% { transform: translateX(-130%); } 45%, 100% { transform: translateX(130%); } }
+@keyframes panahGerak { to { translate: 6px 0; } }
+@keyframes loncatKecil { 0%, 100% { translate: -50% 0; } 50% { translate: -50% -7px; } }
+@keyframes loncat { 0% { transform: translateY(0) scale(1, 1); } 25% { transform: translateY(0) scale(1.08, .9); } 55% { transform: translateY(-46px) scale(.95, 1.06); } 100% { transform: translateY(0) scale(1, 1); } }
+@keyframes apungGel { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
+@keyframes munculGel { from { scale: 0; opacity: 0; } }
+@keyframes pecah { to { scale: 1.6; opacity: 0; } }
+@keyframes terbang { from { translate: 0 0; } to { translate: calc(100vw + 120px) -40px; } }
+@keyframes kepak { from { scale: 1 1; } to { scale: 1 .55; } }
+@keyframes jatuhDaun { from { translate: 0 -8vh; } to { translate: 0 108vh; } }
+@keyframes goyangDaun { from { transform: translateX(-22px) rotate(-25deg); } to { transform: translateX(22px) rotate(25deg); } }
+@keyframes kunangGerak { from { translate: -20px 10px; } to { translate: 26px -24px; } }
+@keyframes kedip { from { opacity: .15; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .beranda *, .beranda *::after { animation: none !important; transition: none !important; } .beranda .latar, .beranda .tokoh, .beranda #gelembung-wadah { translate: none; } .beranda .cahaya, .beranda .langit { display: none; } }

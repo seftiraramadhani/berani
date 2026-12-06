@@ -15,6 +15,8 @@
   const turun = () => { clearInterval(fade); fade = setInterval(() => { audio.volume = Math.max(0, audio.volume - 0.05); if (audio.volume <= 0) { clearInterval(fade); audio.pause(); } }, 40); };
   const mulai = () => audio.play().then(() => { naik(); petunjuk(false); }).catch(() => petunjuk(true));
 
+  window.bunyiBerani = (j) => bunyi(j);   // dipakai beranda.js untuk bunyi gelembung dan avatar
+
   // ---------- tombol suara + petunjuk ----------
   const btn = document.createElement("button");
   btn.className = "tombol-suara"; btn.type = "button"; btn.dataset.sfx = "";
@@ -54,7 +56,7 @@
     const a = e.target.closest("a[data-sfx], a.kartu, .bar a");
     if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey || !a.href) return;
     e.preventDefault(); bunyi(1); a.classList.add("dipilih");
-    setTimeout(() => { location.href = a.href; }, 280);
+    setTimeout(() => { location.href = a.href; }, Number(a.dataset.tunda) || 280);
   });
 
   // ---------- mulai otomatis; kalau diblokir browser, mulai saat sentuhan pertama ----------

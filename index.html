@@ -8,25 +8,31 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="hal beranda">
-  <img class="avatar-besar" id="avatar" src="img/avatar/diam.png" alt="Avatar penjelajah BERANI" onerror="this.style.display='none'">
+  <div class="latar" aria-hidden="true"></div>
+  <div class="cahaya" aria-hidden="true"></div>
+  <div class="langit" aria-hidden="true">
+    <svg class="burung b1" viewBox="0 0 40 16"><path d="M0 12 Q10 0 20 10 Q30 0 40 12" fill="none" stroke="#2a3d4f" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <svg class="burung b2" viewBox="0 0 40 16"><path d="M0 12 Q10 0 20 10 Q30 0 40 12" fill="none" stroke="#2a3d4f" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <svg class="burung b3" viewBox="0 0 40 16"><path d="M0 12 Q10 0 20 10 Q30 0 40 12" fill="none" stroke="#2a3d4f" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </div>
+  <div id="partikel" aria-hidden="true"></div>
+  <div id="gelembung-wadah"></div>
+
+  <div class="tokoh">
+    <img class="avatar-besar" id="avatar" src="img/avatar/diam.png" alt="Avatar penjelajah BERANI. Klik untuk mendengar fakta menarik" onerror="this.style.display='none'">
+    <span class="klik-aku" aria-hidden="true">Klik aku!</span>
+    <div class="balon-avatar" id="balonAvatar" role="status" aria-live="polite"></div>
+  </div>
+
   <main class="isi">
-    <h1>BERANI</h1>
+    <h1 aria-label="BERANI"><span class="huruf" aria-hidden="true" style="--i:0">B</span><span class="huruf" aria-hidden="true" style="--i:1">E</span><span class="huruf" aria-hidden="true" style="--i:2">R</span><span class="huruf" aria-hidden="true" style="--i:3">A</span><span class="huruf" aria-hidden="true" style="--i:4">N</span><span class="huruf" aria-hidden="true" style="--i:5">I</span></h1>
     <div class="papan">Belajar Flora dan Fauna Indonesia</div>
-    <div class="kertas"><p class="balon-besar" id="slogan" aria-live="polite">Hutan adalah rumah mereka. Jangan biarkan api merenggut kehidupan.</p></div>
-    <a class="tombol denyut" href="pilih.html" data-sfx>Mulai Menjelajah &rarr;</a>
+    <div class="kertas gulungan"><p class="balon-besar" id="slogan">Hutan adalah rumah mereka. Jangan biarkan api merenggut kehidupan.</p></div>
+    <a class="tombol denyut mulai" href="pilih.html" data-sfx data-tunda="560">Mulai Menjelajah <span class="panah-gerak" aria-hidden="true">&rarr;</span></a>
   </main>
+  <div class="tirai" aria-hidden="true"></div>
+
   <script src="js/suasana.js"></script>
-  <script>
-    const slogan = ["Hutan adalah rumah mereka. Jangan biarkan api merenggut kehidupan.","Sayangi hewan dan tumbuhan, cegah karhutla.","Satu api kecil, ribuan kehidupan hilang.","Jaga hutan, jaga masa depan kita."];
-    ["diam","bicara","menunjuk","senyum"].forEach(n => { new Image().src = "img/avatar/" + n + ".png"; });
-    const avatar = document.getElementById("avatar");
-    let i = 0;
-    setInterval(() => {
-      i = (i + 1) % slogan.length;
-      document.getElementById("slogan").textContent = slogan[i];
-      avatar.src = "img/avatar/bicara.png";                                   // bicara sebentar
-      setTimeout(() => { avatar.src = "img/avatar/diam.png"; }, 1800);
-    }, 4500);
-  </script>
+  <script src="js/beranda.js"></script>
 </body>
 </html>
