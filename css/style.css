@@ -137,7 +137,7 @@ body[data-page="narasi"] .btn-nav:hover, body[data-page="narasi"] .kontrol-audio
 .beranda #partikel { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .beranda .daun { position: absolute; top: 0; animation: jatuhDaun linear infinite, goyangDaun ease-in-out infinite alternate; opacity: .85; }
 .beranda .kunang { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff7a8; box-shadow: 0 0 10px 4px #ffe96699; animation: kunangGerak ease-in-out infinite alternate, kedip ease-in-out infinite alternate; }
-.beranda .tokoh { position: relative; z-index: 2; flex-shrink: 0; translate: calc(var(--px) * 10px) calc(var(--py) * 6px); }
+.beranda .tokoh { position: relative; z-index: 8; flex-shrink: 0; translate: calc(var(--px) * 10px) calc(var(--py) * 6px); }
 .beranda .isi { position: relative; z-index: 2; flex: 1 1 380px; min-width: 0; }
 .beranda .isi h1 { display: flex; justify-content: center; gap: .02em; }
 .huruf { display: inline-block; transition: translate .2s, rotate .2s, scale .2s; animation: hurufMuncul .8s cubic-bezier(.34, 1.56, .64, 1) backwards, gelombang 3.4s ease-in-out infinite;
@@ -178,7 +178,7 @@ body[data-page="narasi"] .btn-nav:hover, body[data-page="narasi"] .kontrol-audio
 @media (max-width: 980px) {
   .hal.beranda { flex-direction: column; justify-content: flex-start; gap: 6px; padding-top: 10px; }
   .beranda .tokoh .avatar-besar { height: 25vh; }
-  .balon-avatar { left: 50%; top: 100%; translate: -50% 8px; transform-origin: center top; } .balon-avatar::before { display: none; }
+  .balon-avatar { width: min(330px, 88vw); left: 50%; top: 100%; translate: -50% 8px; transform-origin: center top; } .balon-avatar::before { display: none; }
   .gel { width: 54px; } .gel:nth-child(1) { left: 3%; top: 4%; } .gel:nth-child(2) { right: 3%; top: 4%; } .gel:nth-child(3) { right: 3%; top: auto; bottom: 90px; }
   .gel:nth-child(4) { left: 3%; right: auto; top: auto; bottom: 90px; } .gel:nth-child(5) { display: none; }
 }

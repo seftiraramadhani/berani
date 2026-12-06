@@ -22,7 +22,7 @@
   btn.className = "tombol-suara"; btn.type = "button"; btn.dataset.sfx = "";
   const tampil = () => { btn.textContent = mati ? "🔇" : "🔊"; btn.setAttribute("aria-label", mati ? "Nyalakan suara alam" : "Matikan suara alam"); btn.setAttribute("aria-pressed", String(!mati)); };
   tampil();
-  const tip = document.createElement("div"); tip.className = "petunjuk-suara"; tip.textContent = "🌿 Ketuk di mana saja untuk menyalakan suara alam";
+  const tip = document.createElement("div"); tip.className = "petunjuk-suara"; tip.textContent = "🌿 Ketuk layar untuk suara alam";
   function petunjuk(a) { tip.classList.toggle("tampil", a && !mati); }
   document.body.append(btn, tip);
   btn.addEventListener("click", e => {
